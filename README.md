@@ -10,7 +10,7 @@
 - **Flexible arguments**: Configure Total Commander startup arguments to control panel behavior and opening mode
 
 ### Main functionality:
-- Converts paths like `/home/andrew/project/file.js` to `\\wsl.localhost\Ubuntu-22.04\home\andrew\project\`
+- Converts paths like `/home/andrew/project/file.js` to `\\wsl.localhost\Ubuntu-22.04\home\user\project\`
 - Opens Total Commander directly in the correct folder
 - Works seamlessly between WSL Ubuntu and Windows environments
 
