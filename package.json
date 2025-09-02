@@ -1,0 +1,79 @@
+{
+  "name": "mi-open-tcmd",
+  "displayName": "mi-open-tcmd",
+  "description": "Opens the folder of the selected file in Windows Total Commander",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:mi-open-tcmd.abrirArchivo"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mi-open-tcmd.abrirArchivo",
+        "title": "Abrir con Total Commander"
+      },
+      {
+        "command": "mi-open-tcmd.helloWorld",
+        "title": "Hello World"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mi-open-tcmd.abrirArchivo",
+          "group": "navigation",
+          "when": "!explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mi-open-tcmd.abrirArchivo",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Total Commander",
+      "properties": {
+        "mi-open-tcmd.totalCommanderPath": {
+          "type": "string",
+          "default": "C:\\Program Files\\totalcmd\\TOTALCMD64.EXE",
+          "description": "Full path to Total Commander executable in Windows",
+          "scope": "window"
+        },
+        "mi-open-tcmd.totalCommanderArgs": {
+          "type": "string",
+          "default": "/O /T",
+          "description": "Additional arguments for Total Commander. /O = open new tab if TC is already running, /T = specify target directory. Other options: /L (left panel), /R (right panel), /S (separate instance)",
+          "scope": "window"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "eslint": "^9.32.0",
+    "typescript": "^5.9.2",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
